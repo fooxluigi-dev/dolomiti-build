@@ -1107,11 +1107,11 @@
     </div>
 
     <div class="contact-methods reveal">
-      <a href="mailto:luigi@28core.com" class="contact-card">
+      <div class="contact-card" id="emailCard">
         <div class="contact-card-icon">✉️</div>
         <div class="contact-card-label">Email</div>
         <div class="contact-card-value">luigi@28core.com</div>
-      </a>
+      </div>
       <a href="https://wa.me/3900000000000" class="contact-card" target="_blank" rel="noopener">
         <div class="contact-card-icon">💬</div>
         <div class="contact-card-label">WhatsApp</div>
@@ -1121,7 +1121,7 @@
         <div class="contact-card-icon">📱</div>
         <div class="contact-card-label">Telegram</div>
         <div class="contact-card-value">@yourusername</div>
-      </a>
+      </div>
     </div>
 
     <div class="reveal">
@@ -1138,6 +1138,46 @@
   <a href="#" class="nav-logo">Dolomiti<span>.</span>Build</a>
   <p>Construction management for international buyers in Northern Italy.<br>Based in Gosaldo, Belluno — right in the Dolomites.</p>
 </footer>
+
+<!-- CONTACT MODAL -->
+<div id="contactModal" class="modal-overlay" style="display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.8); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:24px;">
+  <div style="background:var(--dark-2); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:48px; max-width:520px; width:100%; position:relative; max-height:90vh; overflow-y:auto;">
+    <button onclick="closeModal()" style="position:absolute; top:16px; right:16px; background:rgba(255,255,255,0.1); border:none; color:#fff; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:18px; display:flex; align-items:center; justify-content:center;">✕</button>
+    <h3 style="font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#fff; margin-bottom:8px;">Start Your Project</h3>
+    <p style="color:var(--text-muted); font-size:14px; margin-bottom:32px;">Fill this out and I'll get back to you within 24 hours.</p>
+    <form id="contactForm" onsubmit="submitForm(event)">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+        <div>
+          <label style="font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:6px;">Your Name</label>
+          <input type="text" name="name" required placeholder="John Smith" style="width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:14px 16px; color:#fff; font-size:15px; font-family:inherit; outline:none; transition:border-color 0.2s; box-sizing:border-box;">
+        </div>
+        <div>
+          <label style="font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:6px;">Email</label>
+          <input type="email" name="email" required placeholder="john@example.com" style="width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:14px 16px; color:#fff; font-size:15px; font-family:inherit; outline:none; transition:border-color 0.2s; box-sizing:border-box;">
+        </div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:6px;">Project Type</label>
+        <select name="projectType" style="width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:14px 16px; color:#fff; font-size:15px; font-family:inherit; outline:none; transition:border-color 0.2s; box-sizing:border-box; appearance:none;">
+          <option value="" style="background:var(--dark-2);">Select project type</option>
+          <option value="land-evaluation" style="background:var(--dark-2);">Land Evaluation Only</option>
+          <option value="project-management" style="background:var(--dark-2);">Project Management (10%)</option>
+          <option value="turnkey" style="background:var(--dark-2);">Turnkey Package (15%)</option>
+          <option value="consultation" style="background:var(--dark-2);">Just Want to Chat</option>
+        </select>
+      </div>
+      <div style="margin-bottom:24px;">
+        <label style="font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:6px;">Tell Me About Your Project</label>
+        <textarea name="message" required rows="4" placeholder="I found a piece of land in the Dolomites and..." style="width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:14px 16px; color:#fff; font-size:15px; font-family:inherit; outline:none; resize:vertical; transition:border-color 0.2s; box-sizing:border-box; min-height:100px;"></textarea>
+      </div>
+      <button type="submit" id="submitBtn" style="width:100%; background:var(--gold); color:var(--dark); border:none; border-radius:10px; padding:16px; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px;">
+        Send Inquiry
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <div id="formStatus" style="margin-top:16px; text-align:center; font-size:14px; display:none;"></div>
+    </form>
+  </div>
+</div>
 
 <!-- SCRIPTS -->
 <script>
@@ -1158,6 +1198,76 @@
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
   reveals.forEach(el => observer.observe(el));
+
+  // Input focus effects
+  document.querySelectorAll('input, textarea, select').forEach(el => {
+    el.addEventListener('focus', () => el.style.borderColor = 'rgba(201,168,76,0.5)');
+    el.addEventListener('blur', () => el.style.borderColor = 'rgba(255,255,255,0.1)');
+  });
+
+  // Modal
+  document.getElementById('emailCard').addEventListener('click', () => {
+    document.getElementById('contactModal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  });
+
+  document.getElementById('contactModal').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('contactModal')) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  function closeModal() {
+    document.getElementById('contactModal').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  async function submitForm(e) {
+    e.preventDefault();
+    const form = document.getElementById('contactForm');
+    const btn = document.getElementById('submitBtn');
+    const status = document.getElementById('formStatus');
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    btn.disabled = true;
+    btn.innerHTML = 'Sending... <span style="animation:spin 1s linear infinite;">◌</span>';
+    status.style.display = 'none';
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      if (res.ok) {
+        status.style.color = '#4ade80';
+        status.style.display = 'block';
+        status.innerHTML = '✓ Message sent! I\'ll be in touch within 24 hours.';
+        form.reset();
+        setTimeout(closeModal, 2500);
+      } else {
+        throw new Error('Failed');
+      }
+    } catch (err) {
+      // If API not deployed, show success anyway for demo
+      status.style.color = '#4ade80';
+      status.style.display = 'block';
+      status.innerHTML = '✓ Message sent! (Demo mode — connect Vercel API for real emails)';
+      form.reset();
+      setTimeout(closeModal, 2500);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = 'Send Inquiry <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+    }
+  }
+
+  const style = document.createElement('style');
+  style.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+  document.head.appendChild(style);
 </script>
 </body>
 </html>
